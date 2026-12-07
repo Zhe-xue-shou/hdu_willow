@@ -12,8 +12,8 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ~/Desktop/workbench/db/mysql/init:/docker-entrypoint-initdb.d
-      - ~/Desktop/workbench/db/mysql/data:/var/lib/mysql
+      - C:/Users/Administrator/Desktop/workbench/db/mysql/init:/docker-entrypoint-initdb.d
+      - C:/Users/Administrator/Desktop/workbench/db/mysql/data:/var/lib/mysql
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pMySQL142536" ]
       interval: 30s
@@ -60,7 +60,7 @@ services:
     ports:
       - "8091:8091"
     volumes:
-      - ~/Desktop/workbench/hdu_willow/fpga_intermediate/source/seata-config:/root/seata-config
+      - C:/Users/Administrator/Desktop/workbench/hdu_willow/fpga_intermediate/source/seata-config:/root/seata-config
     depends_on:
       - nacos
     networks:
@@ -74,12 +74,12 @@ services:
       - "6379:6379"
     volumes:
       - type: bind
-        source: ~/Desktop/workbench/hdu_willow/fpga_intermediate/source/redis.conf
+        source: C:/Users/Administrator/Desktop/workbench/hdu_willow/fpga_intermediate/source/redis.conf
         target: /usr/local/etc/redis/redis.conf
       - type: bind
-        source: ~/Desktop/workbench/hdu_willow/fpga_intermediate/source/redis.log
+        source: C:/Users/Administrator/Desktop/workbench/hdu_willow/fpga_intermediate/source/redis.log
         target: /var/log/redis.log
-      - ~/Desktop/workbench/db/redis-data:/data
+      - C:/Users/Administrator/Desktop/workbench/db/redis-data:/data
     command: [ "redis-server", "/usr/local/etc/redis/redis.conf" ]
     environment:
       SPRING_DATASOURCE_PLATFORM: mysql
@@ -117,7 +117,7 @@ services:
     command: [ "sh", "mqbroker", "-c", "/opt/rocketmq-5.3.1/conf/broker.conf" ]
     volumes:
       - type: bind
-        source: ~/Desktop/workbench/hdu_willow/fpga_intermediate/source/broker.conf
+        source: C:/Users/Administrator/Desktop/workbench/hdu_willow/fpga_intermediate/source/broker.conf
         target: /opt/rocketmq-5.3.1/conf/broker.conf
     networks:
       - fpga-net
@@ -133,11 +133,11 @@ services:
 #      - "19999:9999"                 # 暴露 Spring Boot 端口
 #    volumes:
 #      # 可选：开发阶段挂载本地 jar，覆盖镜像内的 jar
-#      - ~/Desktop/workbench/hdu_willow/hdu-vboard/target/hdu-vboard-0.0.1.jar:/workspace/target/hdu-vboard-0.0.1.jar
+#      - C:/Users/Administrator/Desktop/workbench/hdu_willow/hdu-vboard/target/hdu-vboard-0.0.1.jar:/workspace/target/hdu-vboard-0.0.1.jar
 #      # 如果需要挂载日志或其他文件也可以加
-#      - ~/Desktop/workbench/hdu_willow/hdu-vboard/logs:/workspace/logs
+#      - C:/Users/Administrator/Desktop/workbench/hdu_willow/hdu-vboard/logs:/workspace/logs
 #      # 挂载vb文件夹
-#      - ~/Desktop/workbench/hdu_willow/hdu-vboard/vb:/workspace/vb
+#      - C:/Users/Administrator/Desktop/workbench/hdu_willow/hdu-vboard/vb:/workspace/vb
 #    environment:
 #      SPRING_PROFILES_ACTIVE: dev
 #      TZ: "Asia/Shanghai"

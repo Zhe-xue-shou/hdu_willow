@@ -6,7 +6,7 @@
     <!-- ==================== 生产环境配置 ==================== -->
     <springProfile name="prod">
         <property name="LOG_PATTERN" value="[%d{yyyy-MM-dd HH:mm:ss.SSS}] [%-5level] [%thread] %logger{36} - %msg%n"/>
-        <property name="LOG_PATH" value="/docker-data/logs/hdu-account"/>
+        <property name="LOG_PATH" value="C:/Users/Administrator/Desktop/workbench/logs/hdu-account"/>
 
         <!-- 控制台日志：只打印 INFO 及以上 -->
         <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

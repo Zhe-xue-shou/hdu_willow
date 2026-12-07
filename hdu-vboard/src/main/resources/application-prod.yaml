@@ -4,16 +4,15 @@ spring:
   cloud:
     nacos:
       discovery:
-        server-addr: localhost:8848
+        server-addr: nacos:8848  # 改为容器服务名
         namespace: cea83c1b-7a99-4bb1-8596-895a4faab520
   redis:
-    host: localhost
-    database: 1
+    host: redis  # 改为容器服务名
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: MySQL142536
-    url: jdbc:mysql://localhost:3306/hdu-interrupt?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://mysql:3306/hdu-interrupt?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true  # 改为容器服务名
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
@@ -25,23 +24,9 @@ seata:
       hdu-fpga-seata-service-group: default
       hdu-record-seata-service-group: default
     grouplist:
-      default: localhost:8091
+      default: seata:8091  # 改为容器服务名
 server:
   port: 9999
-  # 关键配置：信任代理头
-  forward-headers-strategy: framework
-  tomcat:
-    remoteip:
-      remote-ip-header: X-Forwarded-For
-      protocol-header: X-Forwarded-Proto
-      host-header: X-Forwarded-Host
-      # 信任所有代理（根据实际情况调整）
-      internal-proxies: .*
-  # 如果使用 Undertow
-  undertow:
-    options:
-      # 允许编码斜杠
-      ALLOW_ENCODED_SLASH: true
 netty:
   port: 60020
   boss:
@@ -52,8 +37,6 @@ netty:
       count: 2
   keepalive: false
   backlog: 100
-#wait-queue:
-#  name: "queue:fpgaWaitLine"
 dubbo:
   application:
     name: ${spring.application.name}
@@ -61,28 +44,23 @@ dubbo:
     name: dubbo
     port: -1
   registry:
-    address: nacos://localhost:8848
+    address: nacos://nacos:8848  # 改为容器服务名
     group: dubbo
     register-mode: interface
     parameters:
       namespace: c29600b0-2e5d-450b-bab0-e56d78292d51
   metadata-report:
-    address: nacos://localhost:8848
-#logging:
-#  level:
-#    com.hdu.vboard: debug
+    address: nacos://nacos:8848  # 改为容器服务名
 cors:
-  allowed-origins: https://vfpga.hdu.edu.cn , http://vfpga.hdu.edu.cn
+  allowed-origins:
+    "http://localhost:5173"
 
-  # constants
+# constants
 script:
-  pyPath:
-    "/usr/bin/python3"
-  filePath:
-    "src/main/python/script/create_workbench.py"
+  pyPath: "/usr/bin/python3"
+  filePath: "src/main/python/script/create_workbench.py"
 verilator:
-  path:
-    "/usr/local/bin/verilator"
+  path: "/usr/local/bin/verilator"
 
 sa-token:
   # Token名称
@@ -97,7 +75,7 @@ sa-token:
     # Redis数据库索引（默认为0）
     database: 2
     # Redis服务器地址
-    host: 127.0.0.1
+    host: redis
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
