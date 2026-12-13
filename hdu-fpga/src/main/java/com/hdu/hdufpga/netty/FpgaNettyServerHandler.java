@@ -151,7 +151,9 @@ public class FpgaNettyServerHandler extends SimpleChannelInboundHandler<String> 
     if (cbPO != null) {
       longId = cbPO.getLongId();
     } else {
-      longId = findNewLongIdFromDB();
+      String pure_ip = ip.split(":")[0];
+      String third = pure_ip.split("\\.")[3];
+      longId = "1" + third;
     }
     log.info("为ip:{}的电路板分配longId:{}", ip, longId);
 //    redisUtil.set(RedisConstant.REDIS_BOARD_SERVER_PREFIX + longId, true, RedisConstant.REDIS_BOARD_SERVER_LIMIT, TimeUnit.SECONDS);
